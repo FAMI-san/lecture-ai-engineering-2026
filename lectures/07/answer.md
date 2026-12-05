@@ -8,16 +8,51 @@
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+Plan: 36 to add, 0 to change, 0 to destroy.
 
+# aws_iam_role_policy.chat_lambda_bedrock will be created
+  + resource "aws_iam_role_policy" "chat_lambda_bedrock" {
+      + id          = (known after apply)
+      + name        = "bedrock-invoke"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "bedrock:InvokeModelWithResponseStream",
+                          + "bedrock:InvokeModel",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "*"
+                    },
+                  + {
+                      + Action   = "sts:AssumeRole"
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:iam::801829805030:role/simplechat-shared-bedrock"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
+- STEP 4 の apply の最後の行：s
 - STEP 4 の `cloudfront_distribution_id`：
 - STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+cloudfront_distribution_id = "E3CY7DVO7E0QQ7"
+HTTP/2 401 
+と改称され、1947年（昭和22年）に現在の名称に改められた。\n\n東京大学は日本を代表する最高学府の一つであり、幅広い分野にわたる研究と教育で知られている。学部、大学院、専門職大学院、そして複数の研究所を有し、文系、理系、医学系、工学系、法学系、経済学系など多岐にわたる専攻を提供している。\n\n東京大学は、国内外の大学ランキングで常に上位に位置しており、特に理系分野では世界トップクラスの評価を受けている。多くのノーベル賞受賞者や著名な研究者を輩出しており、その学術的影響力は非常に大きい。\n\n東京大学のキャンパスは、本郷キャンパス（文京区）と白金キャンパス（港区）に大きく分かれており、それぞれが独自の歴史と特徴を持つ。また、駒場キャンパス（世田谷区）や柏キャンパス（千葉県柏市）なども含め、広大な敷地と充実した研究環境を提供している。\n\n学生生活においても、東京大学は活発なサークル活動や学生自治会を通じて、学生たちに豊かな経験と多様な活動の機会を提供している。\n\n東京大学は、日本の高等教育の中心として、そして世界の学術コミュニティにおいて重要な役割を果たし続けている。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 3, "outputTokens": 384, "totalTokens": 387, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-05T03:37:17.206000+00:00 2026/12/05/[$LATEST]294b74db9b424ac1821496e5d996fc84 REPORT RequestId: 8bf1c71f-b9dc-467b-989f-ea046fa87c31    Duration: 4998.96 ms   Billed Duration: 5287 ms Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 287.45 ms
+2026-12-05T03:37:31.361000+00:00 2026/12/05/[$LATEST]294b74db9b424ac1821496e5d996fc84 Using model: us.amazon.nova-lite-v1:0
+2026-12-05T03:37:36.079000+00:00 2026/12/05/[$LATEST]294b74db9b424ac1821496e5d996fc84 Bedrock response: {"output": {"message": {"content": [{"text": "東京大学の「白金（しろかね）キャンパス」は、東京都港区にある大学の施設の一つです。白金キャンパスは、東京大学のキャンパスの中でも特に理系学部（理学部、工学部、医学部など）や理系系研究所が集中しているエリアです。以下に白金キャンパスに関する詳細を示します：\n\n### 主な特徴\n\n1. **立地**:\n   - 白金キャンパスは、東京都港区白金台に位置しています。東京の都心部から少し離れた場所にありますが、交通の便が良く、複数の駅からアクセス可能です。\n\n2. **施設**:\n   - 白金キャンパスには、多くの理系学部や研究所が設置されており、特に工学部、理学部、医学部などの施設が充実しています。\n   - キャンパス内には、講義室、実験室、研究室、図書館、体育館、学生寮など、様々な教育・研究施設が設備されています。\n   - 多くの実験施設や研究設備があり、最先端の研究活動が行われる場所となっています。\n\n3. **周辺環境**:\n   - 白金キャンパスは、自然豊かな環境に囲まれています。広い緑地や公園が多く、散歩やジョギングをするのに適しています。\n   - キャンパス周辺には、商業施設や飲食店、スーパーマーケットなども多く、学生生活をサポートするインフラが整っています。\n\n4. **交通アクセス**:\n   - 白金キャンパスへのアクセスは、JR山手線の目黒駅や都営地下鉄大江戸線の赤羽橋駅、白金高輪駅などが便利です。また、東京メトロ南北線の白金高輪駅からも徒歩圏内です。\n\n### 主な学部と研究所\n\n1. **工学部**:\n   - 工学部は、幅広い工学分野の教育と研究を行っています。機械工学、電気工学、情報工学、建築学、化学工学など多岐にわたる専攻を提供しています。\n\n2. **理学部**:\n   - 理学部は、基礎科学の研究と教育に重点を置いており、物理学、化学、数学、生物学などの分野で幅広"}], "role": "assistant"}}, "stopReason": "max_tokens", "usage": {"inputTokens": 397, "outputTokens": 512, "totalTokens": 909, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-05T03:37:36.086000+00:00 2026/12/05/[$LATEST]294b74db9b424ac1821496e5d996fc84 REPORT RequestId: cfc3d167-eed5-49ab-aa78-20bcd377a0aa    Duration: 4725.97 ms   Billed Duration: 4726 ms Memory Size: 128 MB     Max Memory Used: 90 MB
 ```
 
 - 気づき・疑問：
