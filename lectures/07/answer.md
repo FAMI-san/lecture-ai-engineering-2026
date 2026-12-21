@@ -61,11 +61,43 @@ HTTP/2 401
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
+- どこまで進んだか：基礎 
 - やったこと：
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+動作:2026-12-05 03:37 UTC、us.amazon.nova-lite-v1:0 を使用。入力397・出力512トークン、実行時間約4.73秒。stopReason: max_tokens で、回答は上限に達して途中で終了。
+構成:
+aws_api_gateway_method_response.options["root"]
+aws_api_gateway_resource.chat
+aws_api_gateway_rest_api.chatbot
+aws_api_gateway_stage.prod
+aws_cloudfront_distribution.website
+aws_cloudfront_origin_access_control.website
+aws_cloudwatch_log_group.chat_lambda
+aws_cognito_user.allowed[0]
+aws_cognito_user_pool.chatbot
+aws_cognito_user_pool_client.chatbot
+aws_iam_role.chat_lambda
+aws_iam_role_policy.chat_lambda_bedrock
+aws_iam_role_policy_attachment.chat_lambda_basic
+aws_lambda_function.chat
+aws_lambda_permission.api_gateway
+aws_s3_bucket.website
+aws_s3_bucket_cors_configuration.website
+aws_s3_bucket_policy.website
+aws_s3_bucket_public_access_block.website
+aws_s3_object.config_js
+aws_s3_object.frontend["assets/index-CcxwEGk7.css"]
+aws_s3_object.frontend["assets/index-Y9S7VBKr.js"]
+aws_s3_object.index_html
+月額試算:
+演習の例（月20,000回）と、ログの1回分（入力397・出力512トークン）で計算すると、推論料金は概算 月約 $2.93 です。
+
+Amazon Nova Lite v1 の単価を入力 $0.06／100万トークン、出力 $0.24／100万トークンとして計算しています。
+
+
+20,000 × (397 × 0.06 + 512 × 0.24) ÷ 1,000,000= $2.934
+- AI ツールを使った箇所と、自分で確かめた範囲：指定の箇所がどこにあるのかを目視で確かめたどこにあるのかを目視で確かめた。エラーが出た際に、対応策を参照するためにAIツールを用いた。
+- 気づき・疑問：AI21 Labs　jurassic 2 ultraはOpen AIのAstraよりも性能は圧倒的に低いはずなのに、月の利用料金が8ドルも高いことに驚いてしまった。あるベンダーによって複数社のモデルが提供される場合は値段と性能が必ずしも比例するわけではないことがわかった。
 
 ### 実装 の記録
 
